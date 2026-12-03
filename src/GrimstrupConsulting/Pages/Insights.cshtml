@@ -1,0 +1,30 @@
+@page
+@{
+    ViewData["Title"] = "Insights";
+    ViewData["Description"] = "Articles and practical notes on software development, architecture and delivery.";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Insights</span>
+        <h1>Articles &amp; notes</h1>
+        <p class="lead mt-3">Practical thinking on software development, architecture and delivery.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4">
+            @for (var i = 1; i <= 3; i++)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="card-tile">
+                        <span class="eyebrow">Coming soon</span>
+                        <h3>Article title @i</h3>
+                        <p>A one or two sentence summary of the article goes here.</p>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

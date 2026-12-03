@@ -1,0 +1,115 @@
+@page
+@{
+    ViewData["Title"] = "Software development consultancy";
+    ViewData["Description"] = "Senior software development consultancy helping organisations design, build and modernise business-critical software.";
+}
+
+<section class="hero">
+    <div class="container">
+        <span class="eyebrow">Software development consultancy</span>
+        <h1>Software that moves your business forward.</h1>
+        <p class="lead my-4">
+            I help organisations design, build and modernise business-critical software for web, desktop and mobile,
+            bringing senior engineering experience and a pragmatic, delivery-focused approach.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-accent btn-lg" asp-page="/Contact">Discuss your project</a>
+            <a class="btn btn-ghost btn-lg" asp-page="/Services">Explore services</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <span class="eyebrow">What I do</span>
+            <h2>Practical expertise across the software lifecycle</h2>
+            <p>From a first idea through to systems that have been running for decades.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card-tile">
+                    <div class="tile-icon" aria-hidden="true">&lt;/&gt;</div>
+                    <h3>Custom software development</h3>
+                    <p>Web, desktop and mobile applications built to fit the way your business actually works.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card-tile">
+                    <div class="tile-icon" aria-hidden="true">&#9650;</div>
+                    <h3>Architecture &amp; technical advice</h3>
+                    <p>Independent guidance on architecture, technology choices and delivery risk before you commit.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card-tile">
+                    <div class="tile-icon" aria-hidden="true">&#8635;</div>
+                    <h3>Legacy modernisation</h3>
+                    <p>Bring ageing systems onto supported platforms incrementally, without stopping the business.</p>
+                </div>
+            </div>
+        </div>
+        <p class="mt-4"><a asp-page="/Services">See all services &rarr;</a></p>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-title">
+            <span class="eyebrow">How I work</span>
+            <h2>A straightforward way of working together</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div><h3>Understand</h3><p>I start with your goals, constraints and the problem behind the request.</p></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div><h3>Plan</h3><p>A clear scope, honest estimates and an approach matched to the risk.</p></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div><h3>Deliver</h3><p>Working software in small increments, with regular demos and no surprises.</p></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div><h3>Support</h3><p>Handover, documentation and ongoing help for as long as you need it.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="eyebrow">Why work with me</span>
+                <h2>Senior experience, clear communication</h2>
+                <p class="text-secondary">
+                    You work directly with me, an experienced engineer who takes the time to understand your business
+                    and explains technical decisions in plain language.
+                </p>
+                <a asp-page="/About">More about me &rarr;</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-sm-6"><div class="card-tile"><h3>Experienced</h3><p>Hands-on delivery experience across many industries and project sizes.</p></div></div>
+                    <div class="col-sm-6"><div class="card-tile"><h3>Pragmatic</h3><p>The simplest solution that meets the need, not the most fashionable one.</p></div></div>
+                    <div class="col-sm-6"><div class="card-tile"><h3>Transparent</h3><p>You always know what is being worked on, what it costs and why.</p></div></div>
+                    <div class="col-sm-6"><div class="card-tile"><h3>Maintainable</h3><p>Tested, documented code that your own team can pick up and own.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<partial name="_CallToAction" />

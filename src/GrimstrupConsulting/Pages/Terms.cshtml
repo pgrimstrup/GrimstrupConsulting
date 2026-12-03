@@ -1,0 +1,23 @@
+@page
+@inject IOptions<SiteOptions> SiteAccessor
+@{
+    ViewData["Title"] = "Terms of use";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Terms of use</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container prose">
+        <p>These terms govern your use of the @SiteAccessor.Value.Name website.</p>
+        <h2>Use of this site</h2>
+        <p>The content on this site is provided for general information only and does not constitute professional advice.</p>
+        <h2>Intellectual property</h2>
+        <p>Unless otherwise stated, all content on this site is owned by @SiteAccessor.Value.Name.</p>
+        <h2>Liability</h2>
+        <p>Describe any limitations of liability here.</p>
+    </div>
+</section>

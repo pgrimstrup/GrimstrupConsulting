@@ -1,0 +1,50 @@
+@page
+@inject IOptions<SiteOptions> SiteAccessor
+@{
+    ViewData["Title"] = "About";
+    ViewData["Description"] = $"About {SiteAccessor.Value.Name}.";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">About</span>
+        <h1>About @SiteAccessor.Value.Name</h1>
+        <p class="lead mt-3">An independent software development consultant focused on doing the important things well.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-7">
+                <h2>My story</h2>
+                <p>
+                    Describe how and why the consultancy was founded, the kind of clients you work with,
+                    and what makes your approach different.
+                </p>
+                <p>
+                    Add a second paragraph covering your experience: years in the industry, sectors you
+                    have worked in, and the sorts of systems you have delivered.
+                </p>
+                <h2 class="mt-5">Values</h2>
+                <ul>
+                    <li><strong>Honesty.</strong> Straight answers, including when the answer is "you don't need this".</li>
+                    <li><strong>Quality.</strong> Software that is tested, documented and built to last.</li>
+                    <li><strong>Partnership.</strong> Your outcomes matter more than my billable hours.</li>
+                </ul>
+            </div>
+            <div class="col-lg-5">
+                <div class="card-tile">
+                    <span class="eyebrow">Principal consultant</span>
+                    <h3>Paul Grimstrup</h3>
+                    <p>
+                        A short professional biography: background, qualifications, areas of expertise
+                        and anything else prospective clients should know.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<partial name="_CallToAction" />

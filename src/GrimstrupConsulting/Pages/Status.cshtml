@@ -1,0 +1,17 @@
+@page "/status/{code:int}"
+@{
+    var code = (int)(RouteData.Values["code"] is string s && int.TryParse(s, out var c) ? c : 500);
+    var notFound = code == 404;
+    ViewData["Title"] = notFound ? "Page not found" : "Something went wrong";
+}
+
+<section class="section text-center">
+    <div class="container">
+        <span class="eyebrow">Error @code</span>
+        <h1>@(notFound ? "That page can't be found" : "Something went wrong")</h1>
+        <p class="lead text-secondary my-4">
+            @(notFound ? "The page may have moved, or the address may be mistyped." : "Please try again in a moment.")
+        </p>
+        <a class="btn btn-accent" asp-page="/Index">Back to home</a>
+    </div>
+</section>

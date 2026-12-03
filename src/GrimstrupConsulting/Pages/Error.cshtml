@@ -1,0 +1,18 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<section class="section text-center">
+    <div class="container">
+        <span class="eyebrow">Error</span>
+        <h1>Something went wrong</h1>
+        <p class="lead text-secondary my-4">An unexpected error occurred. Please try again in a moment.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="text-secondary small">Request ID: <code>@Model.RequestId</code></p>
+        }
+        <a class="btn btn-accent" asp-page="/Index">Back to home</a>
+    </div>
+</section>

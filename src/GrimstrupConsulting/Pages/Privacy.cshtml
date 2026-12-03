@@ -1,0 +1,25 @@
+@page
+@inject IOptions<SiteOptions> SiteAccessor
+@{
+    ViewData["Title"] = "Privacy policy";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1>Privacy policy</h1>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container prose">
+        <p>This page explains how @SiteAccessor.Value.Name collects and uses personal information.</p>
+        <h2>Information collected</h2>
+        <p>When you use the contact form I collect the name, email address, company and message you provide.</p>
+        <h2>How it is used</h2>
+        <p>I use this information only to respond to your enquiry. I do not sell or share it with third parties.</p>
+        <h2>Cookies</h2>
+        <p>This site uses only the cookies essential for it to function, such as the one protecting the contact form.</p>
+        <h2>Contact</h2>
+        <p>For any privacy question or request, please <a asp-page="/Contact">get in touch</a>.</p>
+    </div>
+</section>

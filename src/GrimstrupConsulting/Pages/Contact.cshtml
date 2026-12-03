@@ -1,0 +1,100 @@
+@page
+@model ContactModel
+@inject IOptions<SiteOptions> SiteAccessor
+@{
+    var site = SiteAccessor.Value;
+    ViewData["Title"] = "Contact";
+    ViewData["Description"] = $"Get in touch with {site.Name} to discuss your software project.";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Contact</span>
+        <h1>Let's talk</h1>
+        <p class="lead mt-3">Tell me a little about what you need and I will get back to you shortly.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-7">
+                @if (Model.Sent)
+                {
+                    <div class="alert alert-success" role="status">
+                        <h2 class="h4">Thank you</h2>
+                        <p class="mb-0">Your message has been sent. I will be in touch soon.</p>
+                    </div>
+                }
+                else
+                {
+                    @if (Model.SendFailed)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            Sorry, your message could not be sent.
+                            @if (!string.IsNullOrWhiteSpace(site.Email))
+                            {
+                                <span>Please email me directly at <a href="mailto:@site.Email">@site.Email</a>.</span>
+                            }
+                        </div>
+                    }
+                    <form method="post" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Input.Name" class="form-label"></label>
+                                <input asp-for="Input.Name" class="form-control" autocomplete="name" />
+                                <span asp-validation-for="Input.Name"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Input.Email" class="form-label"></label>
+                                <input asp-for="Input.Email" class="form-control" autocomplete="email" />
+                                <span asp-validation-for="Input.Email"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Input.Company" class="form-label"></label>
+                                <input asp-for="Input.Company" class="form-control" autocomplete="organization" />
+                                <span asp-validation-for="Input.Company"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Input.Message" class="form-label"></label>
+                                <textarea asp-for="Input.Message" class="form-control" rows="6"></textarea>
+                                <span asp-validation-for="Input.Message"></span>
+                            </div>
+                            <div class="hp-field" aria-hidden="true">
+                                <label asp-for="Input.Website"></label>
+                                <input asp-for="Input.Website" tabindex="-1" autocomplete="off" />
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-accent btn-lg">Send message</button>
+                            </div>
+                        </div>
+                    </form>
+                }
+            </div>
+            <div class="col-lg-5">
+                <div class="card-tile">
+                    <h3>Contact details</h3>
+                    <ul class="list-unstyled ps-0">
+                        @if (!string.IsNullOrWhiteSpace(site.Email))
+                        {
+                            <li><strong>Email:</strong> <a href="mailto:@site.Email">@site.Email</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site.Phone))
+                        {
+                            <li><strong>Phone:</strong> <a href="tel:@site.Phone.Replace(" ", "")">@site.Phone</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site.Location))
+                        {
+                            <li><strong>Location:</strong> @site.Location</li>
+                        }
+                    </ul>
+                    <p class="mt-3">I aim to reply to all enquiries within one business day.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

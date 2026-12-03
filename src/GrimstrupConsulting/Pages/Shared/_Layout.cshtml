@@ -1,0 +1,107 @@
+﻿@inject IOptions<SiteOptions> SiteAccessor
+@{
+    var site = SiteAccessor.Value;
+    var path = Context.Request.Path.Value?.TrimEnd('/').ToLowerInvariant() ?? "";
+    string Active(string href) => (href == "" ? path == "" : path.StartsWith(href)) ? "active" : "";
+    var description = ViewData["Description"] as string
+        ?? $"{site.Name} – {site.Tagline}.";
+}
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | @site.Name</title>
+    <meta name="description" content="@description" />
+    <meta property="og:title" content="@ViewData["Title"] | @site.Name" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+    <header class="site-header sticky-top">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" asp-page="/Index">
+                    <img class="brand-logo" src="~/images/logo.jpg" alt="@site.Name" width="500" height="204" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link @Active("/services")" asp-page="/Services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("/work")" asp-page="/Work">Work</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("/about")" asp-page="/About">About</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("/insights")" asp-page="/Insights">Insights</a></li>
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                            <a class="btn btn-accent" asp-page="/Contact">Get in touch</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-5">
+                    <div class="footer-brand">@site.Name</div>
+                    <p class="mb-0">@site.Tagline</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h2 class="footer-heading">Site</h2>
+                    <ul class="list-unstyled">
+                        <li><a asp-page="/Services">Services</a></li>
+                        <li><a asp-page="/Work">Work</a></li>
+                        <li><a asp-page="/About">About</a></li>
+                        <li><a asp-page="/Insights">Insights</a></li>
+                        <li><a asp-page="/Contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h2 class="footer-heading">Contact</h2>
+                    <ul class="list-unstyled">
+                        @if (!string.IsNullOrWhiteSpace(site.Email))
+                        {
+                            <li><a href="mailto:@site.Email">@site.Email</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site.Phone))
+                        {
+                            <li><a href="tel:@site.Phone.Replace(" ", "")">@site.Phone</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site.Location))
+                        {
+                            <li>@site.Location</li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site.LinkedInUrl))
+                        {
+                            <li><a href="@site.LinkedInUrl" rel="noopener">LinkedIn</a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(site.GitHubUrl))
+                        {
+                            <li><a href="@site.GitHubUrl" rel="noopener">GitHub</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; @DateTime.UtcNow.Year @site.Name. All rights reserved.</span>
+                <span><a asp-page="/Privacy">Privacy</a> &middot; <a asp-page="/Terms">Terms</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
