@@ -1,0 +1,49 @@
+@page "/insights/{slug}"
+@inject ArticleService Articles
+@{
+    var article = Articles.Find((string)RouteData.Values["slug"]!);
+    if (article is null)
+    {
+        Response.StatusCode = 404;
+        ViewData["Title"] = "Article not found";
+        <section class="section text-center">
+            <div class="container">
+                <span class="eyebrow">Error 404</span>
+                <h1>That article can't be found</h1>
+                <p class="my-4"><a class="btn btn-accent" asp-page="/Insights">Back to Insights</a></p>
+            </div>
+        </section>
+        return;
+    }
+
+    ViewData["Title"] = article.Title;
+    if (!string.IsNullOrWhiteSpace(article.Summary))
+    {
+        ViewData["Description"] = article.Summary;
+    }
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Insights</span>
+        <h1 class="article-title">@article.Title</h1>
+        <p class="article-meta mt-3 mb-0">
+            @article.PublishedDisplay &middot; @article.ReadingMinutes min read
+            @if (!string.IsNullOrWhiteSpace(article.Author))
+            {
+                <span>&middot; By @article.Author</span>
+            }
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <article class="prose article-body">
+            @Html.Raw(article.Html)
+        </article>
+        <p class="mt-5"><a asp-page="/Insights">&larr; All articles</a></p>
+    </div>
+</section>
+
+<partial name="_CallToAction" />

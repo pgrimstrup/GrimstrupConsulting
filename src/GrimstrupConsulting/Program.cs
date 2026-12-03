@@ -8,6 +8,7 @@ builder.Services.AddRouting(options => options.LowercaseUrls = true);
 builder.Services.Configure<SiteOptions>(builder.Configuration.GetSection("Site"));
 builder.Services.Configure<ContactOptions>(builder.Configuration.GetSection("Contact"));
 builder.Services.AddScoped<IContactEmailSender, ContactEmailSender>();
+builder.Services.AddSingleton<ArticleService>();
 
 var app = builder.Build();
 

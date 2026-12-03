@@ -2,14 +2,17 @@
 @inject IOptions<SiteOptions> SiteAccessor
 @{
     ViewData["Title"] = "About";
-    ViewData["Description"] = $"About {SiteAccessor.Value.Name}.";
+    ViewData["Description"] = "Paul Grimstrup is a senior software engineer and solution architect with over 30 years of experience delivering business-critical software.";
 }
 
 <section class="page-hero">
     <div class="container">
         <span class="eyebrow">About</span>
         <h1>About @SiteAccessor.Value.Name</h1>
-        <p class="lead mt-3">An independent software development consultant focused on doing the important things well.</p>
+        <p class="lead mt-3">
+            I'm Paul Grimstrup, a senior software engineer and solution architect with over 30 years
+            of experience designing, building and modernising business-critical software.
+        </p>
     </div>
 </section>
 
@@ -19,13 +22,56 @@
             <div class="col-lg-7">
                 <h2>My story</h2>
                 <p>
-                    Describe how and why the consultancy was founded, the kind of clients you work with,
-                    and what makes your approach different.
+                    I have been building software professionally since 1993, and I still enjoy it as much as
+                    I did then. Over that time I have worked as a developer, team lead, technical lead,
+                    solution architect, development manager and project manager, which means I understand a
+                    project from every side: the code, the people writing it, and the business paying for it.
                 </p>
                 <p>
-                    Add a second paragraph covering your experience: years in the industry, sectors you
-                    have worked in, and the sorts of systems you have delivered.
+                    Much of my career has been spent contracting and consulting, including through
+                    @SiteAccessor.Value.Name since 2013. That has taken me into organisations of every size,
+                    from small New Zealand businesses to multinational companies, across finance, logistics,
+                    energy, legal services, retail, education and health care.
                 </p>
+                <p>
+                    What I bring is the ability to turn complex business requirements into software that is
+                    resilient, scalable and maintainable, and to explain the decisions along the way in plain
+                    language. I have a passion for software development and enjoy building complex and
+                    useful systems.
+                </p>
+
+                <h2 class="mt-5">Experience highlights</h2>
+                <ul>
+                    <li>
+                        <strong>Mobile banking at scale.</strong> Designed and led back-end features and new
+                        microservices, including alerting and notification systems, for a mobile banking
+                        platform with more than 10 million users.
+                    </li>
+                    <li>
+                        <strong>Products shipped worldwide.</strong> Lead developer of a face recognition
+                        alerting API and administration system for a global electronics company, now
+                        distributed across Australia, Asia, Europe and North America.
+                    </li>
+                    <li>
+                        <strong>Energy.</strong> Designed and led development of a management server, API and
+                        administration interface for home storage batteries.
+                    </li>
+                    <li>
+                        <strong>Software as a service.</strong> Solution architect and principal developer of a
+                        cloud-based freight calculator for the international freight forwarding industry.
+                    </li>
+                    <li>
+                        <strong>Legacy modernisation.</strong> Brought a legal practice management system with
+                        a 1999 codebase up to modern standards, and migrated ASP.NET applications to a
+                        microservices architecture on the latest .NET.
+                    </li>
+                    <li>
+                        <strong>Leading teams.</strong> Managed and coached a team of seven developers across
+                        two locations, introducing disciplined agile delivery, regular releases and a
+                        shrinking defect backlog.
+                    </li>
+                </ul>
+
                 <h2 class="mt-5">Values</h2>
                 <ul>
                     <li><strong>Honesty.</strong> Straight answers, including when the answer is "you don't need this".</li>
@@ -34,13 +80,27 @@
                 </ul>
             </div>
             <div class="col-lg-5">
-                <div class="card-tile">
+                <div class="card-tile mb-4" style="height: auto;">
                     <span class="eyebrow">Principal consultant</span>
                     <h3>Paul Grimstrup</h3>
-                    <p>
-                        A short professional biography: background, qualifications, areas of expertise
-                        and anything else prospective clients should know.
-                    </p>
+                    <p>Senior software engineer and solution architect.</p>
+                    <ul>
+                        <li>Bachelor of Applied Information Systems (UCOL)</li>
+                        <li>Microsoft Certified Solutions Developer (MCSD)</li>
+                        <li>Over 30 years of industry experience</li>
+                    </ul>
+                </div>
+                <div class="card-tile" style="height: auto;">
+                    <span class="eyebrow">Expertise</span>
+                    <h3>What I work with</h3>
+                    <ul>
+                        <li><strong>Architecture:</strong> monolith to microservices, domain-driven design, event-driven systems, CQRS, serverless</li>
+                        <li><strong>Development:</strong> C# and .NET, ASP.NET Core, REST APIs, OAuth2</li>
+                        <li><strong>User interfaces:</strong> Blazor, .NET MAUI, Avalonia, WPF, Angular</li>
+                        <li><strong>Cloud:</strong> Azure and AWS, CI/CD, containers</li>
+                        <li><strong>Data:</strong> SQL Server, Azure SQL, Cosmos DB, Redis, Entity Framework</li>
+                        <li><strong>Practices:</strong> agile delivery, test-driven development, DevOps, mentoring</li>
+                    </ul>
                 </div>
             </div>
         </div>

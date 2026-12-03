@@ -1,7 +1,9 @@
 @page
+@inject ArticleService Articles
 @{
     ViewData["Title"] = "Insights";
     ViewData["Description"] = "Articles and practical notes on software development, architecture and delivery.";
+    var articles = Articles.GetAll();
 }
 
 <section class="page-hero">
@@ -14,14 +16,22 @@
 
 <section class="section">
     <div class="container">
+        @if (articles.Count == 0)
+        {
+            <p class="text-secondary">Articles are on their way. Please check back soon.</p>
+        }
         <div class="row g-4">
-            @for (var i = 1; i <= 3; i++)
+            @foreach (var article in articles)
             {
                 <div class="col-md-6 col-lg-4">
-                    <article class="card-tile">
-                        <span class="eyebrow">Coming soon</span>
-                        <h3>Article title @i</h3>
-                        <p>A one or two sentence summary of the article goes here.</p>
+                    <article class="card-tile d-flex flex-column">
+                        <span class="eyebrow">@article.PublishedDisplay</span>
+                        <h3><a class="article-link" asp-page="/Article" asp-route-slug="@article.Slug">@article.Title</a></h3>
+                        <p>@article.Summary</p>
+                        <p class="mt-auto pt-3">
+                            <a asp-page="/Article" asp-route-slug="@article.Slug" aria-label="Read article: @article.Title">Read article &rarr;</a>
+                            <span class="text-secondary small ms-2">@article.ReadingMinutes min read</span>
+                        </p>
                     </article>
                 </div>
             }

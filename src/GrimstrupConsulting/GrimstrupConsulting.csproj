@@ -7,4 +7,13 @@
     <UserSecretsId>f6a5a20d-472a-4baa-8530-2c65ed4d14db</UserSecretsId>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="1.6.0" />
+  </ItemGroup>
+
+  <!-- Insights articles: Markdown files that must be deployed alongside the site. -->
+  <ItemGroup>
+    <Content Include="Content\**\*.md" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
