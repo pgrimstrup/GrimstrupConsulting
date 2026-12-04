@@ -65,8 +65,31 @@
                                 <input asp-for="Input.Website" tabindex="-1" autocomplete="off" />
                             </div>
                             <div class="col-12">
-                                <button type="submit" class="btn btn-accent btn-lg">Send message</button>
+                                <button type="submit" id="contactSubmit" class="btn btn-accent btn-lg" disabled="@(Model.SubmitDisabled ? "disabled" : null)">Send message</button>
                             </div>
+                            @if (Model.DailyCapReached)
+                            {
+                                <div class="col-12">
+                                    <div class="alert alert-warning mb-0" role="status">
+                                        This form has reached its daily limit and cannot send any more
+                                        messages today.
+                                        @if (!string.IsNullOrWhiteSpace(site.Email))
+                                        {
+                                            <span>Please email me directly at <a href="mailto:@site.Email">@site.Email</a>.</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                            else if (Model.IsRateLimited)
+                            {
+                                <div class="col-12">
+                                    <div id="rateLimitNotice" class="alert alert-warning mb-0" role="status"
+                                         data-seconds="@((int)Math.Ceiling(Model.RateLimitRemaining.TotalSeconds))">
+                                        Rate limiting has been applied to this form. You cannot submit another
+                                        request for <strong>@Model.RateLimitText</strong>.
+                                    </div>
+                                </div>
+                            }
                         </div>
                     </form>
                 }
@@ -97,4 +120,16 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        // When the rate limit wait is over, re-enable the button without losing what was typed.
+        (function () {
+            var notice = document.getElementById('rateLimitNotice');
+            var button = document.getElementById('contactSubmit');
+            if (!notice || !button) return;
+            setTimeout(function () {
+                button.disabled = false;
+                notice.parentElement.remove();
+            }, parseInt(notice.dataset.seconds, 10) * 1000);
+        })();
+    </script>
 }

@@ -4,7 +4,7 @@
     {
       "name": "website",
       "runtimeExecutable": "dotnet",
-      "runtimeArgs": ["run", "--project", "D:/Projects/GrimstrupConsultingWebsite/src/GrimstrupConsulting", "--no-launch-profile", "--urls", "http://localhost:5164", "-e", "ASPNETCORE_ENVIRONMENT=Development"],
+      "runtimeArgs": ["run", "--project", "D:/Projects/GrimstrupConsultingWebsite/src/GrimstrupConsulting", "--no-launch-profile", "--urls", "http://localhost:5164", "--Contact:SmtpHost", " ", "-e", "ASPNETCORE_ENVIRONMENT=Development"],
       "port": 5164
     }
   ]

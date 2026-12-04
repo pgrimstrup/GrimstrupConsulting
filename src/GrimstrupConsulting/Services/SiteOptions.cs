@@ -23,6 +23,9 @@ public class ContactOptions
     public string SmtpPassword { get; set; } = "";
     public bool EnableSsl { get; set; } = true;
 
+    /// <summary>Most enquiries the form will send in any 24 hours, across all visitors. 0 = no cap.</summary>
+    public int DailyLimit { get; set; } = 50;
+
     public bool IsConfigured =>
         !string.IsNullOrWhiteSpace(SmtpHost) &&
         !string.IsNullOrWhiteSpace(ToAddress) &&
